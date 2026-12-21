@@ -11,6 +11,81 @@
         .font-retro { font-family: 'Orbitron', sans-serif; }
         .neon-glow-orange { box-shadow: 0 0 20px rgba(249, 115, 22, 0.4); }
         .neon-glow-lime { box-shadow: 0 0 25px rgba(132, 204, 22, 0.5); }
+
+        /* Animación de portada: micrófono/escena sutil + luces difuminadas */
+        .portada-frame {
+            position: relative;
+        }
+        .portada-img {
+            animation: micro-respiro 7s ease-in-out infinite;
+            transform-origin: center 65%;
+            will-change: transform, filter;
+        }
+        .luz-naranja {
+            position: absolute;
+            inset: -18%;
+            background: radial-gradient(circle at 28% 32%, rgba(249, 115, 22, 0.55), transparent 58%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            animation: luz-pulso-a 4.2s ease-in-out infinite;
+        }
+        .luz-lima {
+            position: absolute;
+            inset: -18%;
+            background: radial-gradient(circle at 76% 68%, rgba(132, 204, 22, 0.42), rgba(251, 146, 60, 0.18) 38%, transparent 65%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            animation: luz-pulso-b 5.6s ease-in-out infinite;
+        }
+        .luz-flash {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%, rgba(249, 115, 22, 0.12) 100%);
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            animation: destello-estudio 8s ease-in-out infinite;
+        }
+
+        @keyframes micro-respiro {
+            0%, 100% { transform: scale(1) translateY(0px) rotate(0deg); filter: brightness(0.96); }
+            50% { transform: scale(1.03) translateY(-2px) rotate(0.6deg); filter: brightness(1.06); }
+        }
+        @keyframes luz-pulso-a {
+            0%, 100% { opacity: 0.25; transform: scale(0.96); }
+            45% { opacity: 0.95; transform: scale(1.06); }
+            72% { opacity: 0.45; transform: scale(1); }
+        }
+        @keyframes luz-pulso-b {
+            0%, 100% { opacity: 0.65; transform: scale(1.04); }
+            50% { opacity: 0.2; transform: scale(0.94); }
+            80% { opacity: 0.85; transform: scale(1.02); }
+        }
+        @keyframes destello-estudio {
+            0%, 86%, 100% { opacity: 0.05; }
+            90% { opacity: 0.55; }
+            93% { opacity: 0.15; }
+            96% { opacity: 0.4; }
+        }
+
+        /* Ecualizador cuando suena el vivo */
+        #eqVisual.eq-active div {
+            animation: barra-eq 0.7s ease-in-out infinite alternate;
+        }
+        #eqVisual.eq-active div:nth-child(2) { animation-delay: 0.15s; }
+        #eqVisual.eq-active div:nth-child(3) { animation-delay: 0.3s; }
+        #eqVisual.eq-active div:nth-child(4) { animation-delay: 0.1s; }
+        #eqVisual.eq-active div:nth-child(5) { animation-delay: 0.25s; }
+
+        @keyframes barra-eq {
+            0% { height: 22%; }
+            100% { height: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .portada-img, .luz-naranja, .luz-lima, .luz-flash, #eqVisual.eq-active div {
+                animation: none;
+            }
+        }
     </style>
 </head>
 <body class="bg-[#120802] min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white">
@@ -19,9 +94,12 @@
     <header class="w-full bg-[#1c0c04] border-b border-orange-900/50 py-4 px-4 shadow-xl">
         <div class="max-w-4xl mx-auto flex flex-col items-center">
             
-            <!-- Banner profesional retro de tamaño equilibrado -->
-            <div class="w-full max-w-sm mb-3 rounded-xl overflow-hidden neon-glow-orange border-2 border-orange-500/40">
-                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop" alt="Radio Buen Ayre En Vivo 24 HS" class="w-full h-auto block">
+            <!-- Banner profesional retro con luces difuminadas animadas -->
+            <div class="portada-frame w-full max-w-sm mb-3 rounded-xl overflow-hidden neon-glow-orange border-2 border-orange-500/40">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop" alt="Radio Buen Ayre En Vivo 24 HS" class="portada-img w-full h-auto block">
+                <div class="luz-naranja" aria-hidden="true"></div>
+                <div class="luz-lima" aria-hidden="true"></div>
+                <div class="luz-flash" aria-hidden="true"></div>
             </div>
             
             <div class="flex items-center gap-2 bg-black/60 px-3 py-1.5 rounded-full border border-lime-500/40 neon-glow-lime">
@@ -160,7 +238,19 @@
         const audio = document.getElementById('audioStream');
         const playBtn = document.getElementById('playBtn');
         const statusText = document.getElementById('statusText');
+        const eqVisual = document.getElementById('eqVisual');
         let isPlaying = false;
+
+        function setEqPlaying(active) {
+            if (!eqVisual) return;
+            if (active) {
+                eqVisual.style.opacity = '1';
+                eqVisual.classList.add('eq-active');
+            } else {
+                eqVisual.style.opacity = '0.3';
+                eqVisual.classList.remove('eq-active');
+            }
+        }
 
         function togglePlay() {
             if (!isPlaying) {
@@ -169,8 +259,10 @@
                     isPlaying = true;
                     playBtn.textContent = "⏸";
                     statusText.textContent = "Reproduciendo en vivo";
+                    setEqPlaying(true);
                 }).catch(e => {
                     statusText.textContent = "Pausado";
+                    setEqPlaying(false);
                     alert("Hacé clic de nuevo para iniciar la transmisión.");
                 });
             } else {
@@ -178,6 +270,7 @@
                 isPlaying = false;
                 playBtn.textContent = "▶";
                 statusText.textContent = "Pausado";
+                setEqPlaying(false);
             }
         }
 
