@@ -77,6 +77,79 @@
             box-shadow: none;
         }
 
+        /* Haz de luz perimetral tipo serpiente para las tarjetas informativas y podcasts */
+        .card-snake-border {
+            position: relative;
+            padding: 2px;
+            border-radius: 1.05rem;
+            overflow: hidden;
+            background: #1a0e06;
+        }
+        .card-snake-border::before {
+            content: "";
+            position: absolute;
+            inset: -95%;
+            animation: serpiente-borde 9s linear infinite;
+            will-change: transform;
+        }
+        .card-snake-border > article {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            border-radius: 0.95rem;
+            box-shadow: none;
+        }
+
+        .card-snake-orange { box-shadow: 0 0 18px rgba(249, 115, 22, 0.18); }
+        .card-snake-orange::before {
+            background: conic-gradient(
+                from 20deg,
+                transparent 0deg 285deg,
+                rgba(249, 115, 22, 0.22) 312deg,
+                rgba(251, 146, 60, 0.88) 338deg,
+                rgba(253, 186, 116, 0.9) 354deg,
+                transparent 360deg
+            );
+        }
+
+        .card-snake-lime { box-shadow: 0 0 18px rgba(132, 204, 22, 0.16); }
+        .card-snake-lime::before {
+            background: conic-gradient(
+                from 110deg,
+                transparent 0deg 285deg,
+                rgba(132, 204, 22, 0.22) 312deg,
+                rgba(163, 230, 53, 0.88) 338deg,
+                rgba(251, 146, 60, 0.78) 354deg,
+                transparent 360deg
+            );
+            animation-direction: reverse;
+        }
+
+        .card-snake-pink { box-shadow: 0 0 18px rgba(236, 72, 153, 0.2); }
+        .card-snake-pink::before {
+            background: conic-gradient(
+                from 200deg,
+                transparent 0deg 285deg,
+                rgba(236, 72, 153, 0.24) 312deg,
+                rgba(244, 114, 182, 0.92) 338deg,
+                rgba(251, 146, 60, 0.78) 354deg,
+                transparent 360deg
+            );
+        }
+
+        .card-snake-red { box-shadow: 0 0 18px rgba(239, 68, 68, 0.22); }
+        .card-snake-red::before {
+            background: conic-gradient(
+                from 290deg,
+                transparent 0deg 285deg,
+                rgba(239, 68, 68, 0.24) 312deg,
+                rgba(248, 113, 113, 0.95) 338deg,
+                rgba(249, 115, 22, 0.82) 354deg,
+                transparent 360deg
+            );
+            animation-direction: reverse;
+        }
+
         /* Animación de portada: micrófono/escena sutil + luces difuminadas */
         .portada-frame {
             position: relative;
@@ -150,7 +223,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .portada-snake-border::before, .player-snake-border::before, .portada-img, .luz-naranja, .luz-lima, .luz-flash, #eqVisual.eq-active div {
+            .portada-snake-border::before, .player-snake-border::before, .card-snake-border::before, .portada-img, .luz-naranja, .luz-lima, .luz-flash, #eqVisual.eq-active div {
                 animation: none;
             }
         }
@@ -228,142 +301,65 @@
 
         <!-- SECCIONES INFORMATIVAS -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article class="bg-[#1a0e06] border border-orange-500/30 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
-                <div>
-                    <span class="text-xs font-bold text-orange-400 uppercase tracking-widest bg-orange-950/60 px-3 py-1 rounded-full border border-orange-800/40">Efeméride del Día</span>
-                    <h3 class="text-lg font-bold text-white mt-3 mb-2">Historias de los 70, 80 y 90</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed">Cada día recordamos los grandes hitos del rock, pop y los clásicos que marcaron época.</p>
-                </div>
+            <div class="card-snake-border card-snake-orange">
+                <article class="bg-[#1a0e06] border border-orange-500/30 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-orange-400 uppercase tracking-widest bg-orange-950/60 px-3 py-1 rounded-full border border-orange-800/40">Efeméride del Día</span>
+                        <h3 class="text-lg font-bold text-white mt-3 mb-2">Historias de los 70, 80 y 90</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">Cada día recordamos los grandes hitos del rock, pop y los clásicos que marcaron época.</p>
+                    </div>
 
-                <div class="mt-4 pt-4 border-t border-orange-900/30">
-                    <audio id="audioEfemeride" controls preload="none" class="w-full rounded-lg">
-                        Tu navegador no soporta la reproducción de audio.
-                    </audio>
-                </div>
-            </article>
+                    <div class="mt-4 pt-4 border-t border-orange-900/30">
+                        <audio id="audioEfemeride" controls preload="none" class="w-full rounded-lg">
+                            Tu navegador no soporta la reproducción de audio.
+                        </audio>
+                    </div>
+                </article>
+            </div>
 
-            <article class="bg-[#1a0e06] border border-orange-500/30 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
-                <div>
-                    <span class="text-xs font-bold text-lime-400 uppercase tracking-widest bg-lime-950/60 px-3 py-1 rounded-full border border-lime-800/40">Noticias & Info</span>
-                    <h3 class="text-lg font-bold text-white mt-3 mb-2">Boletín Informativo</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed">Resúmenes informativos automatizados emitidos puntualmente cada media hora.</p>
-                </div>
+            <div class="card-snake-border card-snake-lime">
+                <article class="bg-[#1a0e06] border border-orange-500/30 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-lime-400 uppercase tracking-widest bg-lime-950/60 px-3 py-1 rounded-full border border-lime-800/40">Noticias & Info</span>
+                        <h3 class="text-lg font-bold text-white mt-3 mb-2">Boletín Informativo</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">Resúmenes informativos automatizados emitidos puntualmente cada media hora.</p>
+                    </div>
 
-                <div class="mt-4 pt-4 border-t border-lime-900/30 flex flex-wrap gap-3">
-                    <a href="https://www.instagram.com/radiobuenayreok/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[120px] text-center bg-gradient-to-r from-pink-600 to-orange-500 hover:from-pink-500 hover:to-orange-400 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition-all shadow-md">
-                        📸 Instagram
-                    </a>
-                    <a href="https://www.tiktok.com/@fernandoalvarad2008" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[120px] text-center bg-zinc-900 hover:bg-zinc-800 text-white border border-lime-500/40 font-bold px-4 py-2.5 rounded-xl text-sm transition-all shadow-md">
-                        🎵 TikTok
-                    </a>
-                </div>
-            </article>
+                    <div class="mt-4 pt-4 border-t border-lime-900/30 flex flex-wrap gap-3">
+                        <a href="https://www.instagram.com/radiobuenayreok/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[120px] text-center bg-gradient-to-r from-pink-600 to-orange-500 hover:from-pink-500 hover:to-orange-400 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition-all shadow-md">
+                            📸 Instagram
+                        </a>
+                        <a href="https://www.tiktok.com/@fernandoalvarad2008" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[120px] text-center bg-zinc-900 hover:bg-zinc-800 text-white border border-lime-500/40 font-bold px-4 py-2.5 rounded-xl text-sm transition-all shadow-md">
+                            🎵 TikTok
+                        </a>
+                    </div>
+                </article>
+            </div>
         </div>
 
         <!-- RADAR UNIVERSITARIO Y PODCAST GUARDIA POLICIAL -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article class="bg-gradient-to-r from-[#1c0c04] to-[#241106] border-2 border-pink-500/30 rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-4">
-                <div>
-                    <div class="w-full rounded-xl overflow-hidden border-2 border-pink-500/50 shadow-lg mb-4">
-                        <img src="Radar.png" alt="Radar Universitario" class="w-full h-auto object-cover">
+            <div class="card-snake-border card-snake-pink">
+                <article class="bg-gradient-to-r from-[#1c0c04] to-[#241106] border-2 border-pink-500/30 rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="w-full rounded-xl overflow-hidden border-2 border-pink-500/50 shadow-lg mb-4">
+                            <img src="Radar.png" alt="Radar Universitario" class="w-full h-auto object-cover">
+                        </div>
+                        <span class="inline-block bg-pink-950/80 text-pink-300 border border-pink-600/50 text-xs font-bold px-3 py-1 rounded-full">Lunes a Viernes</span>
+                        <h3 class="text-2xl font-extrabold text-white font-retro tracking-wide mt-3 mb-2">Radar Universitario</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">Toda la actualidad, novedades académicas y cultura en vivo por Radio Buen Ayre.</p>
                     </div>
-                    <span class="inline-block bg-pink-950/80 text-pink-300 border border-pink-600/50 text-xs font-bold px-3 py-1 rounded-full">Lunes a Viernes</span>
-                    <h3 class="text-2xl font-extrabold text-white font-retro tracking-wide mt-3 mb-2">Radar Universitario</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed">Toda la actualidad, novedades académicas y cultura en vivo por Radio Buen Ayre.</p>
-                </div>
 
-                <div class="mt-4 pt-4 border-t border-pink-900/40">
-                    <audio id="audioRadarUniversitario" controls preload="none" class="w-full rounded-lg">
-                        Tu navegador no soporta la reproducción de audio.
-                    </audio>
-                </div>
-            </article>
-
-            <article class="bg-[#1a0e06] border-2 border-red-500/40 rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-4">
-                <div>
-                    <div class="w-full rounded-xl overflow-hidden border-2 border-red-500/50 shadow-lg mb-4">
-                        <img src="Guardia.png" alt="Guardia Policial" class="w-full h-auto object-cover">
+                    <div class="mt-4 pt-4 border-t border-pink-900/40">
+                        <audio id="audioRadarUniversitario" controls preload="none" class="w-full rounded-lg">
+                            Tu navegador no soporta la reproducción de audio.
+                        </audio>
                     </div>
-                    <span class="inline-block bg-red-950/80 text-red-300 border border-red-600/50 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Podcast Diario</span>
-                    <h3 class="text-2xl font-extrabold text-white font-retro tracking-wide mt-3 mb-2">GUARDIA POLICIAL</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed">Informe federal con las principales crónicas policiales y judiciales de las provincias argentinas.</p>
-                </div>
+                </article>
+            </div>
 
-                <div class="mt-4 pt-4 border-t border-red-900/40">
-                    <audio id="audioGuardiaPolicial" controls preload="none" class="w-full rounded-lg">
-                        Tu navegador no soporta la reproducción de audio.
-                    </audio>
-                </div>
-            </article>
-        </div>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="w-full bg-[#0d0501] border-t border-orange-900/40 py-6 text-center text-xs text-orange-300/60 space-y-2 mt-12">
-        <p>© 2026 Radio Buen Ayre. Todos los derechos reservados.</p>
-        <p class="text-gray-400">Transmitiendo música y cultura desde Jujuy, Argentina 🇦🇷</p>
-    </footer>
-
-    <!-- SCRIPT DE REPRODUCCIÓN -->
-    <script>
-        const audio = document.getElementById('audioStream');
-        const playBtn = document.getElementById('playBtn');
-        const statusText = document.getElementById('statusText');
-        const eqVisual = document.getElementById('eqVisual');
-        let isPlaying = false;
-
-        function setEqPlaying(active) {
-            if (!eqVisual) return;
-            if (active) {
-                eqVisual.style.opacity = '1';
-                eqVisual.classList.add('eq-active');
-            } else {
-                eqVisual.style.opacity = '0.3';
-                eqVisual.classList.remove('eq-active');
-            }
-        }
-
-        function togglePlay() {
-            if (!isPlaying) {
-                statusText.textContent = "Conectando...";
-                audio.play().then(() => {
-                    isPlaying = true;
-                    playBtn.textContent = "⏸";
-                    statusText.textContent = "Reproduciendo en vivo";
-                    setEqPlaying(true);
-                }).catch(e => {
-                    statusText.textContent = "Pausado";
-                    setEqPlaying(false);
-                    alert("Hacé clic de nuevo para iniciar la transmisión.");
-                });
-            } else {
-                audio.pause();
-                isPlaying = false;
-                playBtn.textContent = "▶";
-                statusText.textContent = "Pausado";
-                setEqPlaying(false);
-            }
-        }
-
-        (function () {
-            const hoy = new Date().toISOString().slice(0, 10);
-
-            const audioEfemeride = document.getElementById('audioEfemeride');
-            if (audioEfemeride) {
-                audioEfemeride.src = "efemeride_diaria.mp3?v=" + hoy;
-            }
-
-            const audioRadar = document.getElementById('audioRadarUniversitario');
-            if (audioRadar) {
-                audioRadar.src = "radar_universitario.mp3?v=" + hoy;
-            }
-
-            const audioGuardia = document.getElementById('audioGuardiaPolicial');
-            if (audioGuardia) {
-                audioGuardia.src = "guardia_policial.mp3?v=" + hoy;
-            }
-        })();
-    </script>
-</body>
-</html>
+            <div class="card-snake-border card-snake-red">
+                <article class="bg-[#1a0e06] border-2 border-red-500/40 rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="w-full rounded-xl overflow-hidden border-2 border-red-500/50 shadow-lg mb-4">
+                            <img src="Guardia.png" alt="Guardia Policial" class="w-full h-auto object-cover
