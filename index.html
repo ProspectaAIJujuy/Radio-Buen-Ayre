@@ -12,6 +12,39 @@
         .neon-glow-orange { box-shadow: 0 0 20px rgba(249, 115, 22, 0.4); }
         .neon-glow-lime { box-shadow: 0 0 25px rgba(132, 204, 22, 0.5); }
 
+        /* Haz de luz perimetral tipo serpiente solo para la portada */
+        .portada-snake-border {
+            position: relative;
+            padding: 2.5px;
+            border-radius: 0.85rem;
+            overflow: hidden;
+            background: #1c0c04;
+            box-shadow: 0 0 22px rgba(249, 115, 22, 0.35);
+        }
+        .portada-snake-border::before {
+            content: "";
+            position: absolute;
+            inset: -75%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg 265deg,
+                rgba(249, 115, 22, 0.25) 295deg,
+                rgba(251, 146, 60, 0.95) 325deg,
+                rgba(163, 230, 53, 0.95) 348deg,
+                transparent 360deg
+            );
+            animation: serpiente-borde 5.5s linear infinite;
+            will-change: transform;
+        }
+        .portada-snake-border > .portada-frame {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 0;
+            border: none;
+            box-shadow: none;
+            background: #1c0c04;
+        }
+
         /* Animación de portada: micrófono/escena sutil + luces difuminadas */
         .portada-frame {
             position: relative;
@@ -46,6 +79,9 @@
             animation: destello-estudio 8s ease-in-out infinite;
         }
 
+        @keyframes serpiente-borde {
+            to { transform: rotate(360deg); }
+        }
         @keyframes micro-respiro {
             0%, 100% { transform: scale(1) translateY(0px) rotate(0deg); filter: brightness(0.96); }
             50% { transform: scale(1.03) translateY(-2px) rotate(0.6deg); filter: brightness(1.06); }
@@ -82,7 +118,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .portada-img, .luz-naranja, .luz-lima, .luz-flash, #eqVisual.eq-active div {
+            .portada-snake-border::before, .portada-img, .luz-naranja, .luz-lima, .luz-flash, #eqVisual.eq-active div {
                 animation: none;
             }
         }
@@ -94,12 +130,14 @@
     <header class="w-full bg-[#1c0c04] border-b border-orange-900/50 py-4 px-4 shadow-xl">
         <div class="max-w-4xl mx-auto flex flex-col items-center">
             
-            <!-- Banner profesional retro con luces difuminadas animadas -->
-            <div class="portada-frame w-full max-w-sm mb-3 rounded-xl overflow-hidden neon-glow-orange border-2 border-orange-500/40">
-                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop" alt="Radio Buen Ayre En Vivo 24 HS" class="portada-img w-full h-auto block">
-                <div class="luz-naranja" aria-hidden="true"></div>
-                <div class="luz-lima" aria-hidden="true"></div>
-                <div class="luz-flash" aria-hidden="true"></div>
+            <!-- Banner profesional retro con haz perimetral y luces difuminadas animadas -->
+            <div class="portada-snake-border w-full max-w-sm mb-3">
+                <div class="portada-frame rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop" alt="Radio Buen Ayre En Vivo 24 HS" class="portada-img w-full h-auto block">
+                    <div class="luz-naranja" aria-hidden="true"></div>
+                    <div class="luz-lima" aria-hidden="true"></div>
+                    <div class="luz-flash" aria-hidden="true"></div>
+                </div>
             </div>
             
             <div class="flex items-center gap-2 bg-black/60 px-3 py-1.5 rounded-full border border-lime-500/40 neon-glow-lime">
