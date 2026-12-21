@@ -362,4 +362,89 @@
                 <article class="bg-[#1a0e06] border-2 border-red-500/40 rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-4">
                     <div>
                         <div class="w-full rounded-xl overflow-hidden border-2 border-red-500/50 shadow-lg mb-4">
-                            <img src="Guardia.png" alt="Guardia Policial" class="w-full h-auto object-cover
+                            <img src="Guardia.png" alt="Guardia Policial" class="w-full h-auto object-cover">
+                        </div>
+                        <span class="inline-block bg-red-950/80 text-red-300 border border-red-600/50 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Podcast Diario</span>
+                        <h3 class="text-2xl font-extrabold text-white font-retro tracking-wide mt-3 mb-2">GUARDIA POLICIAL</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed">Informe federal con las principales crónicas policiales y judiciales de las provincias argentinas.</p>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-red-900/40">
+                        <audio id="audioGuardiaPolicial" controls preload="none" class="w-full rounded-lg">
+                            Tu navegador no soporta la reproducción de audio.
+                        </audio>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full bg-[#0d0501] border-t border-orange-900/40 py-6 text-center text-xs text-orange-300/60 space-y-2 mt-12">
+        <p>© 2026 Radio Buen Ayre. Todos los derechos reservados.</p>
+        <p class="text-gray-400">Transmitiendo música y cultura desde Jujuy, Argentina 🇦🇷</p>
+    </footer>
+
+    <!-- SCRIPT DE REPRODUCCIÓN -->
+    <script>
+        const audio = document.getElementById('audioStream');
+        const playBtn = document.getElementById('playBtn');
+        const statusText = document.getElementById('statusText');
+        const eqVisual = document.getElementById('eqVisual');
+        let isPlaying = false;
+
+        function setEqPlaying(active) {
+            if (!eqVisual) return;
+            if (active) {
+                eqVisual.style.opacity = '1';
+                eqVisual.classList.add('eq-active');
+            } else {
+                eqVisual.style.opacity = '0.3';
+                eqVisual.classList.remove('eq-active');
+            }
+        }
+
+        function togglePlay() {
+            if (!isPlaying) {
+                statusText.textContent = "Conectando...";
+                audio.play().then(() => {
+                    isPlaying = true;
+                    playBtn.textContent = "⏸";
+                    statusText.textContent = "Reproduciendo en vivo";
+                    setEqPlaying(true);
+                }).catch(e => {
+                    statusText.textContent = "Pausado";
+                    setEqPlaying(false);
+                    alert("Hacé clic de nuevo para iniciar la transmisión.");
+                });
+            } else {
+                audio.pause();
+                isPlaying = false;
+                playBtn.textContent = "▶";
+                statusText.textContent = "Pausado";
+                setEqPlaying(false);
+            }
+        }
+
+        (function () {
+            const hoy = new Date().toISOString().slice(0, 10);
+
+            const audioEfemeride = document.getElementById('audioEfemeride');
+            if (audioEfemeride) {
+                audioEfemeride.src = "efemeride_diaria.mp3?v=" + hoy;
+            }
+
+            const audioRadar = document.getElementById('audioRadarUniversitario');
+            if (audioRadar) {
+                audioRadar.src = "radar_universitario.mp3?v=" + hoy;
+            }
+
+            const audioGuardia = document.getElementById('audioGuardiaPolicial');
+            if (audioGuardia) {
+                audioGuardia.src = "guardia_policial.mp3?v=" + hoy;
+            }
+        })();
+    </script>
+</body>
+</html>
